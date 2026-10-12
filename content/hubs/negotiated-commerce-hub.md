@@ -149,4 +149,4 @@ Negotiated commerce works alongside email campaigns (where offers prompt custome
 
 **Want to know if negotiated commerce is right for your business?** [Take the Goodness of Fit Assessment →](/tools/goodness-of-fit)
 
-*Already convinced? [Install Vector from the Shopify App Store](https://apps.shopify.com/vector) and get your first offer on day one.*
+*Already convinced? [Install Vector from the Shopify App Store](https://apps.shopify.com/vector-offer-intelligence) and get your first offer on day one.*
