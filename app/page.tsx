@@ -106,7 +106,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webpageSchema) }}
       />
 
-      <section className="border-b border-neutral-800 bg-[#0D0D0D] py-20 text-white md:py-28">
+      <section className="border-b border-neutral-200 bg-[#FAFAFA] py-20 text-black md:py-28">
         <div className="container mx-auto max-w-6xl px-4">
           <p className="text-xs font-bold uppercase tracking-widest text-brand">
             The negotiated commerce layer for Shopify
@@ -114,7 +114,7 @@ export default function HomePage() {
           <h1 className="mt-6 max-w-5xl text-5xl font-bold leading-tight tracking-tight md:text-7xl">
             Paper Margins Don’t Pay Rent. Cash Does.
           </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/75 md:text-xl">
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-muted md:text-xl">
             Static prices leave some shoppers with no way to tell you what they
             would pay. I Want That! adds a negotiation layer to your Shopify
             store, letting shoppers make private offers while you protect your
@@ -129,31 +129,31 @@ export default function HomePage() {
             </Link>
             <Link
               href="https://meetings.hubspot.com/chris-e-daly/customer-demo"
-              className="inline-flex items-center justify-center rounded-askrami border border-white/25 px-7 py-4 font-semibold text-white transition hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-askrami border border-neutral-300 px-7 py-4 font-semibold text-black transition hover:bg-neutral-100"
             >
               Book a demo
             </Link>
           </div>
-          <p className="mt-5 text-sm text-white/60">
+          <p className="mt-5 text-sm text-neutral-muted">
             {trustPoints.join(" · ")}
           </p>
-          <ol className="mt-12 grid gap-4 border-t border-white/15 pt-7 sm:grid-cols-3">
+          <ol className="mt-12 grid gap-4 border-t border-neutral-300 pt-7 sm:grid-cols-3">
             {[
               ["01", "Connect your store", "Install from the Shopify App Store."],
               ["02", "Set your floor", "Choose the offer rules that fit your business."],
               ["03", "Start trading", "Review offers and let your rules respond."],
             ].map(([number, title, body]) => (
-              <li key={number} className="border border-white/15 p-5">
+              <li key={number} className="border border-neutral-300 p-5">
                 <p className="text-xs font-bold tracking-widest text-brand">STEP {number}</p>
                 <h2 className="mt-3 text-xl font-bold">{title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-white/65">{body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-muted">{body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="border-b border-neutral-200 bg-[#FAFAFA] py-12">
+      <section className="border-b border-neutral-800 bg-[#0D0D0D] py-12 text-white">
         <div className="container mx-auto grid max-w-6xl gap-6 px-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Static prices", "Give interested shoppers another way to engage."],
@@ -162,8 +162,8 @@ export default function HomePage() {
             ["Slow stock", "Apply a different strategy to selected inventory."],
           ].map(([title, body]) => (
             <article key={title} className="border-l-2 border-brand pl-4">
-              <h2 className="font-bold text-black">{title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-muted">{body}</p>
+              <h2 className="font-bold text-white">{title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-white/70">{body}</p>
             </article>
           ))}
         </div>
@@ -203,12 +203,12 @@ export default function HomePage() {
       <section className="bg-[#0D0D0D] py-16 text-white md:py-24">
         <div className="container mx-auto max-w-6xl px-4">
           <p className="text-xs font-bold uppercase tracking-widest text-brand">A tale of two merchants</p>
-          <h2 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight md:text-5xl">
+          <h2 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-white md:text-5xl">
             Inventory only creates cash when it moves.
           </h2>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
-            <article className="border border-white/15 p-7">
-              <h3 className="text-xl font-bold">The theoretical merchant</h3>
+            <article className="border border-white/15 bg-white/5 p-7 text-white">
+              <h3 className="text-xl font-bold text-white">The theoretical merchant</h3>
               <p className="mt-4 leading-relaxed text-white/70">
                 Holds to a headline margin while products sit unsold and working
                 capital stays tied up in inventory.
@@ -217,8 +217,8 @@ export default function HomePage() {
                 Outcome: no transaction, no cash from that unit.
               </p>
             </article>
-            <article className="border border-brand/50 bg-brand/10 p-7">
-              <h3 className="text-xl font-bold">The commercial operator</h3>
+            <article className="border border-brand/50 bg-brand/20 p-7 text-white">
+              <h3 className="text-xl font-bold text-white">The commercial operator</h3>
               <p className="mt-4 leading-relaxed text-white/70">
                 Sets a cost floor, considers private offers above it, and uses
                 counter-offers when the first bid falls short.
