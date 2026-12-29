@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { CacCalculatorSection } from "@/components/marketing/CacCalculatorSection";
 import { SHOPIFY_APP_URL } from "@/lib/platforms";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
@@ -18,6 +18,10 @@ export const metadata = buildPageMetadata({
 
 const sections = [
   {
+    screenshot: {
+      src: "/images/vector/offer.jpg",
+      alt: "A shopper enters a private offer and contact details before leaving a product page.",
+    },
     tag: "FEATURE 01: INTENT CAPTURE",
     title: "Capture Buyer Intent and Willingness to Pay",
     description:
@@ -29,6 +33,11 @@ const sections = [
     ],
   },
   {
+    screenshot: {
+      src: "/images/vector/pricing.jpg",
+      alt: "Price Builder shows product costs, allowances and pricing thresholds.",
+    },
+    tool: "/tools/price-builder",
     tag: "FEATURE 02: MARGIN DEFENSE",
     title: "Sharpen Pricing to Drive Customer Yield",
     description:
@@ -51,6 +60,10 @@ const sections = [
     ],
   },
   {
+    screenshot: {
+      src: "/images/vector/counter.jpg",
+      alt: "A merchant selects a fixed discount to send as a counteroffer.",
+    },
     tag: "FEATURE 04: BASKET EXPANSION",
     title: "Negotiation Is a Two-Way Street",
     description:
@@ -62,6 +75,10 @@ const sections = [
     ],
   },
   {
+    screenshot: {
+      src: "/images/vector/accepted.jpg",
+      alt: "A shopper sees an accepted offer, a coupon code and a checkout button.",
+    },
     tag: "FEATURE 05 & 06: OFFER PROCESSING",
     title: "Get More from the Traffic You Already Have",
     description:
@@ -182,6 +199,24 @@ export default function HomePage() {
               <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-black md:text-4xl">
                 {section.title}
               </h2>
+              {section.screenshot && (
+                <a
+                  href={section.screenshot.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 block cursor-zoom-in text-sm font-semibold text-brand hover:underline"
+                >
+                  <Image
+                    src={section.screenshot.src}
+                    alt={section.screenshot.alt}
+                    width={1600}
+                    height={900}
+                    sizes="(min-width: 1024px) 425px, 100vw"
+                    className="mb-2 w-full rounded-lg border border-neutral-200"
+                  />
+                  View full size <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </div>
             <div>
               <p className="text-lg leading-relaxed text-neutral-muted">
@@ -195,6 +230,11 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
+              {section.tool && (
+                <Link href={section.tool} className="mt-6 inline-flex items-center gap-2 font-semibold text-brand hover:underline">
+                  Open Price Builder <ArrowRight className="h-4 w-4" />
+                </Link>
+              )}
             </div>
           </section>
         ))}
@@ -231,31 +271,6 @@ export default function HomePage() {
           <p className="mt-8 text-xl font-bold md:text-2xl">
             An unsold unit has not generated cash. Start trading.
           </p>
-        </div>
-      </section>
-
-      <CacCalculatorSection />
-
-      <section className="border-t border-neutral-200 bg-[#FAFAFA] py-16 md:py-24">
-        <div className="container mx-auto max-w-6xl px-4">
-          <p className="text-xs font-bold uppercase tracking-widest text-brand">Model the numbers</p>
-          <h2 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-black md:text-4xl">
-            Know your acquisition cost and your floor.
-          </h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <Link href="/tools/cac-calculator" className="group border border-neutral-200 bg-white p-7 transition hover:border-brand">
-              <p className="text-xs font-bold uppercase tracking-widest text-brand">Audit your ad spend</p>
-              <h3 className="mt-3 text-2xl font-bold text-black">Are you subsidizing free sales with paid ads?</h3>
-              <p className="mt-3 leading-relaxed text-neutral-muted">Compare blended acquisition costs and understand the impact of incremental demand.</p>
-              <span className="mt-6 inline-flex items-center gap-2 font-semibold text-black">Open CAC Calculator <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
-            </Link>
-            <Link href="/tools/price-builder" className="group border border-neutral-200 bg-white p-7 transition hover:border-brand">
-              <p className="text-xs font-bold uppercase tracking-widest text-brand">Calculate your floor</p>
-              <h3 className="mt-3 text-2xl font-bold text-black">Find your real breakeven point.</h3>
-              <p className="mt-3 leading-relaxed text-neutral-muted">Model costs and common selling allowances before deciding what an offer can accept.</p>
-              <span className="mt-6 inline-flex items-center gap-2 font-semibold text-black">Open Price Builder <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
-            </Link>
-          </div>
         </div>
       </section>
 
