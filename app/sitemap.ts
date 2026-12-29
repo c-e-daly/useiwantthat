@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const glossaryTerms = await getPublishedGlossaryTerms();
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/`, lastModified: new Date() },
+    { url: `${BASE_URL}/`, lastModified: new Date("2026-12-29") },
     { url: `${BASE_URL}/ask-rami`, lastModified: new Date() },
     { url: `${BASE_URL}/vector`, lastModified: new Date() },
     { url: `${BASE_URL}/platforms`, lastModified: new Date() },
