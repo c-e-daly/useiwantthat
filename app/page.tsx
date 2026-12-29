@@ -34,6 +34,7 @@ const sections = [
   },
   {
     screenshot: {
+      left: true,
       src: "/images/vector/pricing.jpg",
       alt: "Price Builder shows product costs, allowances and pricing thresholds.",
     },
@@ -76,6 +77,7 @@ const sections = [
   },
   {
     screenshot: {
+      left: true,
       src: "/images/vector/accepted.jpg",
       alt: "A shopper sees an accepted offer, a coupon code and a checkout button.",
     },
@@ -190,52 +192,60 @@ export default function HomePage() {
         {sections.map((section) => (
           <section
             key={section.tag}
-            className="grid gap-8 border-b border-neutral-200 py-16 md:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
+            className={`grid gap-8 border-b border-neutral-200 py-16 md:py-24 lg:gap-12 ${
+              !section.screenshot
+                ? "lg:grid-cols-[2fr_3fr]"
+                : section.screenshot.left
+                  ? "lg:grid-cols-[2fr_1fr] lg:items-center"
+                  : "lg:grid-cols-[1fr_2fr] lg:items-center"
+            }`}
           >
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-brand">
-                {section.tag}
-              </p>
-              <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-black md:text-4xl">
-                {section.title}
-              </h2>
-              {section.screenshot && (
-                <a
-                  href={section.screenshot.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 block cursor-zoom-in text-sm font-semibold text-brand hover:underline"
-                >
-                  <Image
-                    src={section.screenshot.src}
-                    alt={section.screenshot.alt}
-                    width={1600}
-                    height={900}
-                    sizes="(min-width: 1024px) 425px, 100vw"
-                    className="mb-2 w-full rounded-lg border border-neutral-200"
-                  />
-                  View full size <span aria-hidden="true">↗</span>
-                </a>
-              )}
+            <div className={section.screenshot ? "space-y-5" : "contents"}>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-brand">
+                  {section.tag}
+                </p>
+                <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-black md:text-4xl">
+                  {section.title}
+                </h2>
+              </div>
+              <div>
+                <p className="text-lg leading-relaxed text-neutral-muted">
+                  {section.description}
+                </p>
+                <ul className="mt-6 space-y-3">
+                  {section.points.map((point) => (
+                    <li key={point} className="flex gap-3 text-sm leading-relaxed text-black">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                {section.tool && (
+                  <Link href={section.tool} className="mt-6 inline-flex items-center gap-2 font-semibold text-brand hover:underline">
+                    Open Price Builder <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
+              </div>
             </div>
-            <div>
-              <p className="text-lg leading-relaxed text-neutral-muted">
-                {section.description}
-              </p>
-              <ul className="mt-6 space-y-3">
-                {section.points.map((point) => (
-                  <li key={point} className="flex gap-3 text-sm leading-relaxed text-black">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-              {section.tool && (
-                <Link href={section.tool} className="mt-6 inline-flex items-center gap-2 font-semibold text-brand hover:underline">
-                  Open Price Builder <ArrowRight className="h-4 w-4" />
-                </Link>
-              )}
-            </div>
+            {section.screenshot && (
+              <a
+                href={section.screenshot.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`block min-w-0 cursor-zoom-in text-sm font-semibold text-brand hover:underline ${section.screenshot.left ? "lg:order-first" : ""}`}
+              >
+                <Image
+                  src={section.screenshot.src}
+                  alt={section.screenshot.alt}
+                  width={1600}
+                  height={900}
+                  sizes="(min-width: 1152px) 720px, (min-width: 1024px) 66vw, 100vw"
+                  className="mb-2 w-full rounded-lg border border-neutral-200"
+                />
+                View full size <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </section>
         ))}
       </div>
