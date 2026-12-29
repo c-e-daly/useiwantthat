@@ -2,13 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 
 const subscribe = () => () => {};
 const getServerSnapshot = () => false;
 const getHostnameSnapshot = () => window.location.hostname.startsWith('app.');
-const MENU_CLOSE_DELAY_MS = 1500;
 
 const productsNavItems = [
   {
@@ -84,54 +83,39 @@ type NavItem = {
 export function MainHeader() {
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const productsMenuRef = useRef<HTMLDivElement>(null);
-  const toolsMenuRef = useRef<HTMLDivElement>(null);
-  const playbooksMenuRef = useRef<HTMLDivElement>(null);
   const isAppHost = useSyncExternalStore(
     subscribe,
     getHostnameSnapshot,
     getServerSnapshot
   );
 
-  // If we are on the app subdomain, collapse (don't render) this header
+  useEffect(() => {
+    if (!openMenu) return;
+
+    const closeOnScroll = () => setOpenMenu(null);
+    window.addEventListener('scroll', closeOnScroll, true);
+    return () => window.removeEventListener('scroll', closeOnScroll, true);
+  }, [openMenu]);
+
   if (isAppHost) return null;
-
-  function openDropdown(menu: MenuKey) {
-    if (closeTimer.current) {
-      clearTimeout(closeTimer.current);
-    }
-    setOpenMenu(menu);
-  }
-
-  function closeDropdownWithDelay() {
-    if (closeTimer.current) {
-      clearTimeout(closeTimer.current);
-    }
-    closeTimer.current = setTimeout(() => {
-      setOpenMenu(null);
-    }, MENU_CLOSE_DELAY_MS);
-  }
 
   function renderDropdown(
     menu: MenuKey,
     label: string,
     items: NavItem[],
-    menuRef: React.RefObject<HTMLDivElement | null>,
     widthClass = 'w-72'
   ) {
     const isOpen = openMenu === menu;
 
     return (
       <div
-        ref={menuRef}
         className="relative"
-        onMouseEnter={() => openDropdown(menu)}
-        onMouseLeave={closeDropdownWithDelay}
-        onFocus={() => openDropdown(menu)}
+        onMouseEnter={() => setOpenMenu(menu)}
+        onMouseLeave={() => setOpenMenu(null)}
+        onFocus={() => setOpenMenu(menu)}
         onBlur={(event) => {
-          if (!menuRef.current?.contains(event.relatedTarget)) {
-            closeDropdownWithDelay();
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setOpenMenu((current) => current === menu ? null : current);
           }
         }}
       >
@@ -147,27 +131,26 @@ export function MainHeader() {
           />
         </button>
         <div
-          className={`absolute left-1/2 top-full z-50 mt-3 ${widthClass} -translate-x-1/2 rounded-askrami border border-surface-border bg-white p-2 shadow-xl transition duration-150 ${
-            isOpen
-              ? "visible opacity-100"
-              : "invisible pointer-events-none opacity-0"
-          }`}
+          hidden={!isOpen}
+          className={`absolute left-1/2 top-full z-50 pt-3 ${widthClass} -translate-x-1/2`}
         >
-          {items.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpenMenu(null)}
-              className="block rounded-askrami px-4 py-3 transition hover:bg-surface-subtle focus:bg-surface-subtle focus:outline-none"
-            >
-              <span className="block text-sm font-semibold text-black">
-                {item.label}
-              </span>
-              <span className="mt-1 block text-xs leading-relaxed text-neutral-muted">
-                {item.description}
-              </span>
-            </Link>
-          ))}
+          <div className="rounded-askrami border border-surface-border bg-white p-2 shadow-xl">
+            {items.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpenMenu(null)}
+                className="block rounded-askrami px-4 py-3 transition hover:bg-surface-subtle focus:bg-surface-subtle focus:outline-none"
+              >
+                <span className="block text-sm font-semibold text-black">
+                  {item.label}
+                </span>
+                <span className="mt-1 block text-xs leading-relaxed text-neutral-muted">
+                  {item.description}
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     );
@@ -217,9 +200,9 @@ export function MainHeader() {
 
         {/* Navigation */}
         <nav className="hidden items-center space-x-8 text-sm font-medium md:flex">
-          {renderDropdown('products', 'PRODUCTS', productsNavItems, productsMenuRef, 'w-80')}
-          {renderDropdown('playbooks', 'PLAYBOOKS', playbookNavItems, playbooksMenuRef, 'w-80')}
-          {renderDropdown('tools', 'TOOLS', toolsNavItems, toolsMenuRef)}
+          {renderDropdown('products', 'PRODUCTS', productsNavItems, 'w-80')}
+          {renderDropdown('playbooks', 'PLAYBOOKS', playbookNavItems, 'w-80')}
+          {renderDropdown('tools', 'TOOLS', toolsNavItems)}
           <Link
             href="/platforms"
             className="text-gray-900 transition duration-150 hover:text-indigo-600 focus:outline-none focus-visible:text-indigo-600"
